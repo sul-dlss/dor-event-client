@@ -34,9 +34,10 @@ To configure and use the client, here's an example for a Rails app:
 In `config/initializers/dor_event_client.rb`:
 ```ruby
 Dor::Event::Client.configure(hostname: Settings.rabbitmq.hostname,
-  vhost: Settings.rabbitmq.vhost,
-  username: Settings.rabbitmq.username,
-  password: Settings.rabbitmq.password)
+                             vhost: Settings.rabbitmq.vhost,
+                             username: Settings.rabbitmq.username,
+                             password: Settings.rabbitmq.password,
+                             app_name: 'my-app') # Optional; sets RabbitMQ connection_nam and message app_id
 ```
 
 

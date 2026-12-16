@@ -22,5 +22,14 @@ RSpec.describe Dor::Event::Client::CreateOperation do
       expect(operation.create(druid: druid, type: 'publish', data: data)).to be true
       expect(topic).to have_received(:publish).with(msg, routing_key: 'publish')
     end
+
+    context 'when app_name is provided' do
+      subject(:operation) { described_class.new(channel: channel, app_name: 'my-app') }
+
+      it 'sends message with app_id' do
+        expect(operation.create(druid: druid, type: 'publish', data: data)).to be true
+        expect(topic).to have_received(:publish).with(msg, routing_key: 'publish', app_id: 'my-app')
+      end
+    end
   end
 end
